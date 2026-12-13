@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Krishna Shopping - Admin Dashboard Stylesheet
+   ========================================================================== */
+
+:root {
+  --admin-sidebar-bg: #0f172a;
+  --admin-sidebar-hover: #1e293b;
+  --admin-sidebar-active: #2563eb;
+  --admin-main-bg: #f8fafc;
+  --admin-card-bg: #ffffff;
+  --admin-text-main: #1e293b;
+  --admin-text-muted: #64748b;
+  --admin-primary: #2563eb;
+  --admin-success: #10b981;
+  --admin-warning: #f59e0b;
+  --admin-danger: #ef4444;
+  --admin-info: #06b6d4;
+  --admin-border: #e2e8f0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--admin-main-bg);
+  color: var(--admin-text-main);
+  overflow-x: hidden;
+}
+
+/* Admin Wrapper Layout */
+.admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 260px;
+  background-color: var(--admin-sidebar-bg);
+  color: #f1f5f9;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+.admin-brand {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #ffffff;
+  text-decoration: none;
+}
+.admin-nav {
+  list-style: none;
+  padding: 15px 10px;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+.admin-nav-item {
+  margin-bottom: 4px;
+}
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #94a3b8;
+  font-weight: 500;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.admin-nav-link:hover {
+  background-color: var(--admin-sidebar-hover);
+  color: #ffffff;
+}
+.admin-nav-link.active {
+  background-color: var(--admin-sidebar-active);
+  color: #ffffff;
+}
+.admin-nav-link i {
+  font-size: 1.1rem;
+  width: 20px;
+  text-align: center;
+}
+
+/* Main Content Area */
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Admin Header Navbar */
+.admin-topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--admin-border);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 990;
+}
+.admin-content-body {
+  padding: 24px;
+  flex: 1;
+}
+
+/* KPI / Stat Cards */
+.admin-stat-card {
+  background: var(--admin-card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--admin-border);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.admin-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+}
+.admin-stat-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--admin-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.admin-stat-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--admin-text-main);
+  margin: 0;
+}
+.admin-stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+.icon-sales { background: #dbeafe; color: #2563eb; }
+.icon-orders { background: #fef3c7; color: #d97706; }
+.icon-products { background: #dcfce7; color: #16a34a; }
+.icon-users { background: #f3e8ff; color: #9333ea; }
+.icon-pending { background: #fee2e2; color: #dc2626; }
+
+/* Admin Content Card */
+.admin-card {
+  background: var(--admin-card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--admin-border);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  margin-bottom: 24px;
+}
+.admin-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--admin-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.admin-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--admin-text-main);
+}
+.admin-card-body {
+  padding: 20px;
+}
+
+/* Status Badges */
+.badge-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.badge-pending { background: #fef3c7; color: #b45309; }
+.badge-processing { background: #e0f2fe; color: #0369a1; }
+.badge-shipped { background: #ede9fe; color: #6d28d9; }
+.badge-delivered { background: #dcfce7; color: #15803d; }
+.badge-cancelled { background: #fee2e2; color: #b91c1c; }
+.badge-active { background: #dcfce7; color: #15803d; }
+.badge-blocked { background: #fee2e2; color: #b91c1c; }
+
+/* Image upload preview */
+.image-preview-box {
+  width: 120px;
+  height: 120px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f8fafc;
+}
+.image-preview-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+/* Responsive sidebar */
+@media (max-width: 991px) {
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: -260px;
+  }
+  .admin-sidebar.show {
+    left: 0;
+  }
+}

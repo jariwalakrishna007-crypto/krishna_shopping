@@ -12,10 +12,15 @@ if (!defined('APP_NAME')) {
     define('APP_NAME', 'Krishna Shopping');
 }
 
-// Dynamic base URL detection
-$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || ($_SERVER['SERVER_PORT'] ?? 80) == 443) ? "https://" : "http://";
+// Dynamic base URL detection (supports both local /krishna_shopping and Railway root /)
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+    || (($_SERVER['SERVER_PORT'] ?? 80) == 443);
+$protocol = $isHttps ? "https://" : "http://";
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$baseUrl = $protocol . $host . '/krishna_shopping';
+$scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+$basePath = (stripos($scriptName, '/krishna_shopping/') === 0 || $scriptName === '/krishna_shopping') ? '/krishna_shopping' : '';
+$baseUrl = getenv('APP_URL') ?: ($protocol . $host . $basePath);
 
 if (!defined('APP_URL')) {
     define('APP_URL', rtrim($baseUrl, '/'));

@@ -1,8 +1,7 @@
 -- Krishna Shopping - Complete Database Schema & Seed Data
--- Database: krishna_shopping
+-- Select your target database before importing (e.g., `railway` on Railway or `krishna_shopping` locally).
 
-CREATE DATABASE IF NOT EXISTS `krishna_shopping` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `krishna_shopping`;
+SET FOREIGN_KEY_CHECKS = 0;
 
 -- 1. Admins Table
 DROP TABLE IF EXISTS `admins`;
@@ -307,3 +306,5 @@ INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `product_name`, `pric
 INSERT INTO `payments` (`id`, `order_id`, `transaction_id`, `payment_method`, `amount`, `payment_status`, `payment_details`) VALUES
 (1, 1, 'TXN-COD-998811', 'Cash on Delivery', 26490.00, 'Paid', 'Collected in cash upon doorstep delivery'),
 (2, 2, 'TXN-CARD-443322', 'Credit/Debit Card', 498.00, 'Paid', 'Visa ending in 4242 | Auth Code: 88712');
+
+SET FOREIGN_KEY_CHECKS = 1;

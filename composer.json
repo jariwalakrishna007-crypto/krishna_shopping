@@ -1,0 +1,9 @@
+{
+    "name": "krishna/krishna-shopping",
+    "description": "Krishna Shopping - Modern E-Commerce Platform",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "ext-pdo_mysql": "*"
+    }
+}

@@ -41,18 +41,27 @@ class Database {
     public static function getConnection() {
         if (self::$conn === null) {
             $cfg = self::getConfig();
+            $isLocal = in_array($cfg['host'], ['localhost', '127.0.0.1'], true);
+
+            if (!extension_loaded('pdo_mysql')) {
+                self::renderError($cfg['db'], 'PHP extension pdo_mysql is not enabled.', $isLocal);
+            }
+
             $options = [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES   => false,
-                PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci"
             ];
+            if (defined('Pdo\\Mysql::ATTR_INIT_COMMAND')) {
+                $options[constant('Pdo\\Mysql::ATTR_INIT_COMMAND')] = "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci";
+            } elseif (defined('PDO::MYSQL_ATTR_INIT_COMMAND')) {
+                $options[PDO::MYSQL_ATTR_INIT_COMMAND] = "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci";
+            }
 
             try {
                 $dsn = "mysql:host={$cfg['host']};port={$cfg['port']};dbname={$cfg['db']};charset=utf8mb4";
                 self::$conn = new PDO($dsn, $cfg['user'], $cfg['pass'], $options);
             } catch (PDOException $e) {
-                $isLocal = in_array($cfg['host'], ['localhost', '127.0.0.1'], true);
                 if ($isLocal && (int)$e->getCode() === 1049) {
                     try {
                         $serverDsn = "mysql:host={$cfg['host']};port={$cfg['port']};charset=utf8mb4";
